@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f9fafb;
+  --foreground: #111827;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Markdown Content Styles (Prose) */
+.prose {
+  @apply text-gray-900 max-w-none;
+}
+
+.prose h1 {
+  @apply text-4xl font-bold mt-8 mb-4 text-gray-900;
+}
+
+.prose h2 {
+  @apply text-3xl font-bold mt-6 mb-3 text-gray-900;
+}
+
+.prose h3 {
+  @apply text-2xl font-semibold mt-5 mb-2 text-gray-900;
+}
+
+.prose h4 {
+  @apply text-xl font-semibold mt-4 mb-2 text-gray-900;
+}
+
+.prose p {
+  @apply mb-4 leading-7 text-gray-900;
+}
+
+.prose a {
+  @apply text-green-600 hover:text-green-700 hover:underline;
+}
+
+.prose ul {
+  @apply list-disc list-inside mb-4 space-y-2 text-gray-900;
+}
+
+.prose ol {
+  @apply list-decimal list-inside mb-4 space-y-2 text-gray-900;
+}
+
+.prose li {
+  @apply ml-4 text-gray-900;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-green-500 pl-4 italic my-4 text-gray-700 bg-gray-50 py-2;
+}
+
+.prose img {
+  @apply rounded-lg shadow-md my-6 max-w-full h-auto;
+}
+
+.prose hr {
+  @apply my-8 border-gray-300 dark:border-gray-700;
+}
+
+.prose table {
+  @apply w-full border-collapse my-6;
+}
+
+.prose th {
+  @apply bg-gray-100 border border-gray-300 px-4 py-2 text-left font-semibold text-gray-900;
+}
+
+.prose td {
+  @apply border border-gray-300 px-4 py-2 text-gray-900;
+}
+
+/* Code Block Styles */
+.prose pre {
+  @apply bg-gray-900 rounded-lg p-4 overflow-x-auto my-6 shadow-lg;
+}
+
+.prose code {
+  @apply bg-gray-100 text-red-600 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.prose pre code {
+  @apply bg-transparent text-gray-100 p-0 text-sm font-mono;
+}
+
+.prose strong {
+  @apply font-bold text-gray-900;
+}
+
+.prose em {
+  @apply italic text-gray-900;
+}
+
+/* Syntax Highlighting for Code Blocks */
+.prose pre code .token.comment,
+.prose pre code .token.prolog,
+.prose pre code .token.doctype,
+.prose pre code .token.cdata {
+  @apply text-gray-500;
+}
+
+.prose pre code .token.punctuation {
+  @apply text-gray-300;
+}
+
+.prose pre code .token.property,
+.prose pre code .token.tag,
+.prose pre code .token.boolean,
+.prose pre code .token.number,
+.prose pre code .token.constant,
+.prose pre code .token.symbol,
+.prose pre code .token.deleted {
+  @apply text-red-400;
+}
+
+.prose pre code .token.selector,
+.prose pre code .token.attr-name,
+.prose pre code .token.string,
+.prose pre code .token.char,
+.prose pre code .token.builtin,
+.prose pre code .token.inserted {
+  @apply text-green-400;
+}
+
+.prose pre code .token.operator,
+.prose pre code .token.entity,
+.prose pre code .token.url,
+.prose pre code .language-css .token.string,
+.prose pre code .style .token.string {
+  @apply text-yellow-400;
+}
+
+.prose pre code .token.atrule,
+.prose pre code .token.attr-value,
+.prose pre code .token.keyword {
+  @apply text-blue-400;
+}
+
+.prose pre code .token.function,
+.prose pre code .token.class-name {
+  @apply text-purple-400;
+}
+
+.prose pre code .token.regex,
+.prose pre code .token.important,
+.prose pre code .token.variable {
+  @apply text-orange-400;
+}
+
+/* Responsive Design Utilities */
+@media (max-width: 640px) {
+  .prose {
+    @apply text-base;
+  }
+  
+  .prose h1 {
+    @apply text-3xl;
+  }
+  
+  .prose h2 {
+    @apply text-2xl;
+  }
+  
+  .prose h3 {
+    @apply text-xl;
+  }
+  
+  .prose pre {
+    @apply text-xs;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .prose {
+    @apply text-lg;
+  }
+}
+
+@media (min-width: 1025px) {
+  .prose {
+    @apply text-lg;
+  }
+}
